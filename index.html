@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade With Expert Advisor - Trading System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background-color: #c0392b;
+        }
+        
+        .btn-vps {
+            background-color: var(--success);
+        }
+        
+        .btn-vps:hover {
+            background-color: #219653;
+        }
+        
+        .btn-contact {
+            background-color: var(--warning);
+        }
+        
+        .btn-contact:hover {
+            background-color: #d68910;
+        }
+        
+        .btn-new-ea {
+            background-color: #9b59b6;
+        }
+        
+        .btn-new-ea:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-ib {
+            background-color: #e67e22;
+        }
+        
+        .btn-ib:hover {
+            background-color: #d35400;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .ea-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .ea-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e1e5eb;
+        }
+        
+        .ea-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .ea-header {
+            padding: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .ea-name {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ea-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .ea-details {
+            padding: 1.5rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .detail-value {
+            color: #555;
+        }
+        
+        .min-capital {
+            background-color: #fff8e1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .min-capital h4 {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+        }
+        
+        .min-capital p {
+            font-size: 0.95rem;
+        }
+        
+        .ea-description {
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+        
+        .show-more {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .show-more:hover {
+            background-color: #2980b9;
+        }
+        
+        .code-display {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin-top: 1rem;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .interest-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .form-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .submit-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+        
+        .submit-btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .vps-section {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 3rem;
+        }
+        
+        .vps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .vps-card {
+            border: 1px solid #e1e5eb;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .vps-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vps-popular {
+            border: 2px solid var(--warning);
+            position: relative;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--warning);
+            color: white;
+            padding: 0.3rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .vps-name {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .vps-price {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .vps-price span {
+            font-size: 1rem;
+            color: #777;
+        }
+        
+        .vps-features {
+            list-style-type: none;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .vps-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .vps-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .vps-features li i {
+            color: var(--success);
+            margin-right: 0.5rem;
+        }
+        
+        .payment-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .payment-details {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .addon-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e1e5eb;
+        }
+        
+        .addon-checkbox {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method.selected {
+            border-color: var(--success);
+            background-color: #f0fff4;
+        }
+        
+        .payment-method img {
+            height: 40px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .total-amount {
+            background-color: #fff8e1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--warning);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+        
+        .feature-modal {
+            max-width: 500px;
+        }
+        
+        .feature-list {
+            margin: 1.5rem 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .countdown {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .timer {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .spam-warning {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .ib-info-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .ib-info-box h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .ib-info-box p {
+            margin-bottom: 1rem;
+        }
+        
+        .two-column-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .ea-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .vps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .two-column-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Trade With Expert Advisor</h1>
+            <p class="subtitle">Sistem Trading Otomatis dengan Kinerja Terbukti</p>
+            <p>Saya telah mengembangkan 3 Expert Advisor (EA) yang telah dioptimalkan untuk pasar forex:</p>
+            
+            <div class="contact-buttons">
+                <a href="#vps-section" class="btn btn-vps"><i class="fas fa-server"></i> BUY VPS HERE!!</a>
+                <a href="#new-ea" class="btn btn-new-ea"><i class="fas fa-robot"></i> NEW EA v3.02</a>
+                <a href="#contact" class="btn btn-contact"><i class="fas fa-headset"></i> CONTACT SUPPORT</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="ea-portfolio">
+            <h2 class="section-title">Expert Advisor Portfolio</h2>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Berikut adalah 3 Expert Advisor yang telah saya kembangkan dengan strategi trading yang berbeda-beda. 
+                Klik salah satu untuk melihat detail dan cara kerjanya.
+            </p>
+            
+            <div class="spam-warning" id="spamWarning">
+                <i class="fas fa-exclamation-triangle"></i> Anda baru saja mengirim form. Silakan tunggu <span id="spamTimer">60</span> detik sebelum mengirim lagi.
+            </div>
+            
+            <div class="ea-grid">
+                <!-- Low-MedRisk EA Card -->
+                <div class="ea-card" id="Low-MedRisk-card">
+                    <div class="ea-header">
+                        <h3 class="ea-name">Low-MedRisk EA</h3>
+                        <span class="ea-status">Advanced Hedging System</span>
+                    </div>
+                    <div class="ea-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Versi:</span>
+                            <span class="detail-value">2.0 All Fix</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Strategi:</span>
+                            <span class="detail-value">Hedging Multi-Layer</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Timeframe:</span>
+                            <span class="detail-value">M1 - M5</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Pairs:</span>
+                            <span class="detail-value">EURUSD, GBPUSD, XAUUSD</span>
+                        </div>
+                        
+                        <div class="min-capital">
+                            <h4><i class="fas fa-wallet"></i> Minimal Modal</h4>
+                            <p>Mulai dari <strong>$500</strong> (untuk akun cent) atau <strong>$100</strong> dengan leverage tinggi.</p>
+                            <p>Optimal: <strong>$1,000 - $2,000</strong> untuk pengelolaan risiko yang lebih baik.</p>
+                        </div>
+                    </div>
+                    <div class="ea-description">
+                        <p><strong>Cara Kerja:</strong> EA ini menggunakan sistem hedging bertingkat dengan mekanisme "counter system" yang aktif saat drawdown tertentu. EA membuka posisi buy dan sell secara bersamaan, lalu menambah posisi sesuai pergerakan harga dengan lot yang dikalikan.</p>
+                        
+                        <button class="show-more" onclick="toggleEADetails('Low-MedRisk')">Lihat Code & Detail</button>
+                        
+                        <div class="code-display" id="Low-MedRisk-code">
+                            // Code snippet dari Low-MedRisk EA<br>
+                            //+------------------------------------------------------------------+<br>
+                            //|                    ADVANCED HEDGING EA v2.0 ALL FIX               |<br>
+                            //+------------------------------------------------------------------+<br>
+                            <br>
+                            //--- Sistem bekerja dengan:<br>
+                            // 1. First Layer: Pending order atau direct hedging<br>
+                            // 2. Step Logic: Menambah posisi setiap kali harga bergerak tertentu<br>
+                            // 3. Counter System: Membuka posisi berlawanan saat drawdown<br>
+                            // 4. Target Profit: Menutup semua posisi saat profit target tercapai<br>
+                        </div>
+                        
+                        <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="showInterestForm('Low-MedRisk EA')">
+                            MINAT EXPERT ADVISOR INI?
+                        </button>
+                        
+                        <div class="interest-form" id="Low-MedRisk-form">
+                            <h4 class="form-title">Form Minat Low-MedRisk EA</h4>
+                            <div class="ib-info-box">
+                                <h4><i class="fas fa-info-circle"></i> INFORMASI PENTING!</h4>
+                                <p>Untuk mendapatkan EA ini <strong>GRATIS</strong>, Anda harus menjadi partner IB kami terlebih dahulu.</p>
+                                <p>Dengan menjadi IB, Anda akan mendapatkan komisi dari setiap trade yang dilakukan di akun Anda.</p>
+                                <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
+                                    <i class="fas fa-user-plus"></i> DAFTAR SEBAGAI IB DI SINI
+                                </a>
+                            </div>
+                            <form id="Low-MedRisk-interest-form">
+                                <div class="form-group">
+                                    <label for="Low-MedRisk-name">Nama Lengkap *</label>
+                                    <input type="text" id="Low-MedRisk-name" required>
+                                </div>
+                                
+                                <div class="two-column-form">
+                                    <div class="form-group">
+                                        <label for="Low-MedRisk-wa">Nomor WhatsApp *</label>
+                                        <input type="tel" id="Low-MedRisk-wa" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="Low-MedRisk-email">Email *</label>
+                                        <input type="email" id="Low-MedRisk-email" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="Low-MedRisk-modal">Modal yang disiapkan ($) *</label>
+                                    <select id="Low-MedRisk-modal" required>
+                                        <option value="">Pilih modal</option>
+                                        <option value="100-500">$100 - $500</option>
+                                        <option value="500-1000">$500 - $1,000</option>
+                                        <option value="1000-5000">$1,000 - $5,000</option>
+                                        <option value="5000+">$5,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="Low-MedRisk-note">Catatan Tambahan</label>
+                                    <textarea id="Low-MedRisk-note" rows="3" placeholder="Pertanyaan atau permintaan khusus..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="submit-btn" id="Low-MedRisk-submit-btn">
+                                    <span id="Low-MedRisk-btn-text">KIRIM MINAT KE TELEGRAM BOT</span>
+                                    <span id="Low-MedRisk-btn-timer" style="display: none;">Tunggu <span class="timer">60</span>s</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- GoldenRisk EA Card -->
+                <div class="ea-card" id="goldenrisk-card">
+                    <div class="ea-header">
+                        <h3 class="ea-name">GoldenRisk EA</h3>
+                        <span class="ea-status">Martingale 24 Hours</span>
+                    </div>
+                    <div class="ea-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Versi:</span>
+                            <span class="detail-value">4.0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Strategi:</span>
+                            <span class="detail-value">Martingale dengan Hedging</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Timeframe:</span>
+                            <span class="detail-value">M5 - M15</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Pairs:</span>
+                            <span class="detail-value">EURUSD, USDJPY, GBPJPY</span>
+                        </div>
+                        
+                        <div class="min-capital">
+                            <h4><i class="fas fa-wallet"></i> Minimal Modal</h4>
+                            <p>Minimum <strong>$1,000</strong> untuk trading yang aman.</p>
+                            <p>Rekomendasi: <strong>$2,000 - $5,000</strong> untuk hasil optimal dengan risiko terkontrol.</p>
+                        </div>
+                    </div>
+                    <div class="ea-description">
+                        <p><strong>Cara Kerja:</strong> EA Automoney 24Hours menggunakan sistem martingale yang dikombinasikan dengan hedging. EA bekerja 24 jam dengan fitur target harian, auto shutdown, dan panel kontrol manual. Sistem lot multiplier dapat diatur antara mode pertambahan atau perkalian.</p>
+                        
+                        <button class="show-more" onclick="toggleEADetails('goldenrisk')">Lihat Code & Detail</button>
+                        
+                        <div class="code-display" id="goldenrisk-code">
+                            // Code snippet dari GoldenRisk EA<br>
+                            //+------------------------------------------------------------------+<br>
+                            //|                     EA AUTOMONEY 24HOURS v4.0                    |<br>
+                            //+------------------------------------------------------------------+<br>
+                            <br>
+                            //--- Fitur utama:<br>
+                            // 1. Martingale System dengan multiplier configurable<br>
+                            // 2. Daily Target dengan auto shutdown option<br>
+                            // 3. Panel kontrol dengan button stop manual<br>
+                            // 4. Max Lot protection untuk kontrol risiko<br>
+                            // 5. Multiplier mode: pertambahan atau perkalian<br>
+                        </div>
+                        
+                        <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="showInterestForm('GoldenRisk EA')">
+                            MINAT EXPERT ADVISOR INI?
+                        </button>
+                        
+                        <div class="interest-form" id="goldenrisk-form">
+                            <h4 class="form-title">Form Minat GoldenRisk EA</h4>
+                            <div class="ib-info-box">
+                                <h4><i class="fas fa-info-circle"></i> INFORMASI PENTING!</h4>
+                                <p>Untuk mendapatkan EA ini <strong>GRATIS</strong>, Anda harus menjadi partner IB kami terlebih dahulu.</p>
+                                <p>Dengan menjadi IB, Anda akan mendapatkan komisi dari setiap trade yang dilakukan di akun Anda.</p>
+                                <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
+                                    <i class="fas fa-user-plus"></i> DAFTAR SEBAGAI IB DI SINI
+                                </a>
+                            </div>
+                            <form id="goldenrisk-interest-form">
+                                <div class="form-group">
+                                    <label for="goldenrisk-name">Nama Lengkap *</label>
+                                    <input type="text" id="goldenrisk-name" required>
+                                </div>
+                                
+                                <div class="two-column-form">
+                                    <div class="form-group">
+                                        <label for="goldenrisk-wa">Nomor WhatsApp *</label>
+                                        <input type="tel" id="goldenrisk-wa" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="goldenrisk-email">Email *</label>
+                                        <input type="email" id="goldenrisk-email" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="goldenrisk-modal">Modal yang disiapkan ($) *</label>
+                                    <select id="goldenrisk-modal" required>
+                                        <option value="">Pilih modal</option>
+                                        <option value="1000-2000">$1,000 - $2,000</option>
+                                        <option value="2000-5000">$2,000 - $5,000</option>
+                                        <option value="5000-10000">$5,000 - $10,000</option>
+                                        <option value="10000+">$10,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="goldenrisk-note">Catatan Tambahan</label>
+                                    <textarea id="goldenrisk-note" rows="3" placeholder="Pertanyaan atau permintaan khusus..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="submit-btn" id="goldenrisk-submit-btn">
+                                    <span id="goldenrisk-btn-text">KIRIM MINAT KE TELEGRAM BOT</span>
+                                    <span id="goldenrisk-btn-timer" style="display: none;">Tunggu <span class="timer">60</span>s</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profitable Beta EA Card -->
+                <div class="ea-card" id="profitable-card">
+                    <div class="ea-header">
+                        <h3 class="ea-name">Profitable Beta EA</h3>
+                        <span class="ea-status">White Risk 24Hours</span>
+                    </div>
+                    <div class="ea-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Versi:</span>
+                            <span class="detail-value">5.02</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Strategi:</span>
+                            <span class="detail-value">Layer System dengan Counter Trend</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Timeframe:</span>
+                            <span class="detail-value">M1 - M5</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Pairs:</span>
+                            <span class="detail-value">XAUUSD, EURUSD, US30</span>
+                        </div>
+                        
+                        <div class="min-capital">
+                            <h4><i class="fas fa-wallet"></i> Minimal Modal</h4>
+                            <p>Minimum <strong>$1,000</strong> seperti rekomendasi EA.</p>
+                            <p>Untuk performa terbaik: <strong>$2,000 - $3,000</strong> dengan pengaturan lot optimal.</p>
+                        </div>
+                    </div>
+                    <div class="ea-description">
+                        <p><strong>Cara Kerja:</strong> "White Risk" menggunakan sistem layer dengan jarak tertentu. EA menambah posisi setiap kali harga bergerak sejauh layer distance. Fitur unggulan: counter trend yang aktif setelah layer tertentu, trailing stop berbasis USD, dan target dinamis yang berubah sesuai kondisi market.</p>
+                        
+                        <button class="show-more" onclick="toggleEADetails('profitable')">Lihat Code & Detail</button>
+                        
+                        <div class="code-display" id="profitable-code">
+                            // Code snippet dari Profitable Beta EA<br>
+                            //+------------------------------------------------------------------+<br>
+                            //|                                           White Risk.mq5         |<br>
+                            //+------------------------------------------------------------------+<br>
+                            <br>
+                            //--- Karakteristik sistem:<br>
+                            // 1. Layer System dengan jarak customizable<br>
+                            // 2. Dynamic Target: profit target berubah sesuai kondisi<br>
+                            // 3. Trailing Stop berbasis USD (bukan pip)<br>
+                            // 4. Counter Trend System untuk hedging<br>
+                            // 5. Daily Target dengan multiple action options<br>
+                        </div>
+                        
+                        <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="showInterestForm('Profitable Beta EA')">
+                            MINAT EXPERT ADVISOR INI?
+                        </button>
+                        
+                        <div class="interest-form" id="profitable-form">
+                            <h4 class="form-title">Form Minat Profitable Beta EA</h4>
+                            <div class="ib-info-box">
+                                <h4><i class="fas fa-info-circle"></i> INFORMASI PENTING!</h4>
+                                <p>Untuk mendapatkan EA ini <strong>GRATIS</strong>, Anda harus menjadi partner IB kami terlebih dahulu.</p>
+                                <p>Dengan menjadi IB, Anda akan mendapatkan komisi dari setiap trade yang dilakukan di akun Anda.</p>
+                                <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
+                                    <i class="fas fa-user-plus"></i> DAFTAR SEBAGAI IB DI SINI
+                                </a>
+                            </div>
+                            <form id="profitable-interest-form">
+                                <div class="form-group">
+                                    <label for="profitable-name">Nama Lengkap *</label>
+                                    <input type="text" id="profitable-name" required>
+                                </div>
+                                
+                                <div class="two-column-form">
+                                    <div class="form-group">
+                                        <label for="profitable-wa">Nomor WhatsApp *</label>
+                                        <input type="tel" id="profitable-wa" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profitable-email">Email *</label>
+                                        <input type="email" id="profitable-email" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profitable-modal">Modal yang disiapkan ($) *</label>
+                                    <select id="profitable-modal" required>
+                                        <option value="">Pilih modal</option>
+                                        <option value="1000-2000">$1,000 - $2,000</option>
+                                        <option value="2000-5000">$2,000 - $5,000</option>
+                                        <option value="5000-10000">$5,000 - $10,000</option>
+                                        <option value="10000+">$10,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profitable-note">Catatan Tambahan</label>
+                                    <textarea id="profitable-note" rows="3" placeholder="Pertanyaan atau permintaan khusus..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="submit-btn" id="profitable-submit-btn">
+                                    <span id="profitable-btn-text">KIRIM MINAT KE TELEGRAM BOT</span>
+                                    <span id="profitable-btn-timer" style="display: none;">Tunggu <span class="timer">60</span>s</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="vps-section" class="vps-section">
+            <h2 class="section-title">VPS Trading Solutions</h2>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Untuk performa optimal, EA trading harus berjalan 24/7 di VPS yang stabil. 
+                Berikut pilihan VPS yang kami rekomendasikan khusus untuk trading.
+            </p>
+            
+            <div class="vps-grid">
+                <!-- Basic VPS -->
+                <div class="vps-card">
+                    <h3 class="vps-name">Basic VPS</h3>
+                    <div class="vps-price">Rp 50.000<span>/bulan</span></div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-check"></i> 2 Core CPU</li>
+                        <li><i class="fas fa-check"></i> 4 GB RAM</li>
+                        <li><i class="fas fa-check"></i> 20 GB SSD</li>
+                        <li><i class="fas fa-check"></i> Windows Server 2019</li>
+                        <li><i class="fas fa-check"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-check"></i> Lokasi: Singapore</li>
+                    </ul>
+                    <button class="btn" onclick="selectVPS('Basic VPS', 50000)">PILIH PAKET</button>
+                </div>
+                
+                <!-- Standard VPS -->
+                <div class="vps-card vps-popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <h3 class="vps-name">Standard VPS</h3>
+                    <div class="vps-price">Rp 100.000<span>/bulan</span></div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-check"></i> 2 Core CPU</li>
+                        <li><i class="fas fa-check"></i> 8 GB RAM</li>
+                        <li><i class="fas fa-check"></i> 100 GB SSD</li>
+                        <li><i class="fas fa-check"></i> Windows Server 2019</li>
+                        <li><i class="fas fa-check"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-check"></i> Lokasi: Singapore/Japan</li>
+                    </ul>
+                    <button class="btn" onclick="selectVPS('Standard VPS', 100000)">PILIH PAKET</button>
+                </div>
+                
+                <!-- Professional VPS -->
+                <div class="vps-card">
+                    <h3 class="vps-name">Professional VPS</h3>
+                    <div class="vps-price">Rp 200.000<span>/bulan</span></div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-check"></i> 4 Core CPU</li>
+                        <li><i class="fas fa-check"></i> 16 GB RAM</li>
+                        <li><i class="fas fa-check"></i> 256 GB SSD</li>
+                        <li><i class="fas fa-check"></i> Windows Server 2022</li>
+                        <li><i class="fas fa-check"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-check"></i> Lokasi: Pilihan (SG/JP/US)</li>
+                    </ul>
+                    <button class="btn" onclick="selectVPS('Professional VPS', 200000)">PILIH PAKET</button>
+                </div>
+                
+                <!-- Custom VPS -->
+                <div class="vps-card">
+                    <h3 class="vps-name">Custom VPS</h3>
+                    <div class="vps-price">Custom<span>/bulan</span></div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-check"></i> Spesifikasi sesuai kebutuhan</li>
+                        <li><i class="fas fa-check"></i> Multiple EA & Akun</li>
+                        <li><i class="fas fa-check"></i> Dedicated Resources</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Setup & Installation</li>
+                        <li><i class="fas fa-check"></i> Monitoring 24/7</li>
+                    </ul>
+                    <button class="btn" onclick="showCustomVPSModal()">REQUEST CUSTOM</button>
+                </div>
+            </div>
+            
+            <!-- Payment Section (hidden by default) -->
+            <div class="payment-section" id="paymentSection">
+                <h3 class="form-title" id="paymentTitle">Pembayaran VPS</h3>
+                
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Paket VPS:</span>
+                        <span class="detail-value" id="selectedVpsPackage">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Harga VPS:</span>
+                        <span class="detail-value" id="vpsPrice">Rp 0</span>
+                    </div>
+                </div>
+                
+                <div class="addon-option">
+                    <div>
+                        <h4>Setup & Installation + Rp 12.350</h4>
+                        <p>Install MT5 dan auto run EA (recommended)</p>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="setupAddon" class="addon-checkbox" checked onchange="calculateTotal()">
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 2rem;">Pilih Metode Pembayaran</h4>
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPaymentMethod('dana')">
+                        <div>DANA</div>
+                        <small>Transfer Dana</small>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('gopay')">
+                        <div>GOPAY</div>
+                        <small>GoPay Transfer</small>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('seabank')">
+                        <div>SEABANK</div>
+                        <small>SeaBank Transfer</small>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('bca')">
+                        <div>BCA</div>
+                        <small>Transfer BCA</small>
+                    </div>
+                </div>
+                
+                <div class="total-amount" id="totalAmount">
+                    Total: Rp 0
+                </div>
+                
+                <div class="spam-warning" id="paymentSpamWarning">
+                    <i class="fas fa-exclamation-triangle"></i> Anda baru saja melakukan pembelian. Silakan tunggu <span id="paymentSpamTimer">600</span> detik sebelum melakukan pembelian lagi.
+                </div>
+                
+                <form id="vps-payment-form">
+                    <div class="form-group">
+                        <label for="vps-name">Nama Lengkap *</label>
+                        <input type="text" id="vps-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vps-wa">Nomor WhatsApp *</label>
+                        <input type="tel" id="vps-wa" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vps-email">Email *</label>
+                        <input type="email" id="vps-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vps-note">Catatan Tambahan</label>
+                        <textarea id="vps-note" rows="3" placeholder="Spesifikasi khusus atau permintaan..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="vps-submit-btn">
+                        <span id="vps-btn-text">SUBMIT PEMBAYARAN</span>
+                        <span id="vps-btn-timer" style="display: none;">Tunggu <span class="timer">600</span>s</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+        
+        <section id="new-ea" style="margin-top: 4rem; text-align: center;">
+            <h2 class="section-title">NEW EA v3.02</h2>
+            <div style="max-width: 800px; margin: 0 auto 2rem;">
+                <p>Expert Advisor terbaru dengan fitur canggih dan performa yang lebih optimal. Klik tombol di bawah untuk info lebih lanjut:</p>
+                
+                <button class="btn btn-new-ea" style="margin-top: 1.5rem; padding: 1rem 3rem; font-size: 1.2rem;" onclick="showFeatureModal()">
+                    <i class="fas fa-bolt"></i> LIHAT FITUR EXCLUSIVE EA v3.02
+                </button>
+                
+                <p style="margin-top: 1.5rem; color: #666;">
+                    <i class="fas fa-info-circle"></i> Setelah klik, Anda akan diarahkan ke WhatsApp/Telegram untuk konsultasi langsung.
+                </p>
+            </div>
+        </section>
+        
+        <section id="contact" style="margin-top: 4rem;">
+            <h2 class="section-title">Contact & Support</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">
+                <p>Untuk informasi lebih lanjut tentang EA atau bantuan teknis, silakan hubungi kami melalui:</p>
+                
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="background-color: #25D366; color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 1rem; font-size: 1.5rem;">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4>WhatsApp</h4>
+                        <p>+62 895-3394-63868</p>
+                        <button class="btn" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background-color: #25D366;" onclick="window.open('https://wa.me/62895339463868', '_blank')">Hubungi</button>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="background-color: #0088cc; color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 1rem; font-size: 1.5rem;">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <h4>Telegram</h4>
+                        <p>@trading_ea_specialist</p>
+                        <button class="btn" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background-color: #0088cc;" onclick="window.open('https://t.me/trading_ea_specialist', '_blank')">Hubungi</button>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="background-color: var(--success); color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 1rem; font-size: 1.5rem;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>mikigtps@gmail.com</p>
+                        <button class="btn" style="margin-top: 0.5rem; padding: 0.5rem 1rem;" onclick="window.location.href='mailto:mikigtps@gmail.com'">Kirim Email</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Modal for VPS Custom -->
+    <div id="customVpsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('customVpsModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Request Custom VPS</h3>
+            <form id="custom-vps-form">
+                <div class="form-group">
+                    <label for="custom-name">Nama Lengkap</label>
+                    <input type="text" id="custom-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="custom-email">Email</label>
+                    <input type="email" id="custom-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="custom-wa">Nomor WhatsApp</label>
+                    <input type="tel" id="custom-wa" required>
+                </div>
+                <div class="form-group">
+                    <label for="custom-spec">Spesifikasi yang diinginkan</label>
+                    <textarea id="custom-spec" rows="4" required placeholder="Contoh: 8 Core CPU, 16GB RAM, 200GB SSD, Windows Server 2022..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="custom-budget">Budget per bulan (Rp)</label>
+                    <input type="number" id="custom-budget" required>
+                </div>
+                <div class="form-group">
+                    <label for="custom-use">Untuk berapa EA & akun?</label>
+                    <input type="text" id="custom-use" required placeholder="Contoh: 3 EA dengan 5 akun MT5">
+                </div>
+                <button type="submit" class="submit-btn">KIRIM REQUEST</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal for EA v3.02 Features -->
+    <div id="featureModal" class="modal">
+        <div class="modal-content feature-modal">
+            <span class="close-modal" onclick="closeModal('featureModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center;">FITUR EXCLUSIVE EA v3.02</h3>
+            
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div class="countdown" id="featureCountdown">Baca selama 1 menit</div>
+            </div>
+            
+            <div class="feature-list">
+                <li><strong>Bisa on 24/7</strong> - Include dengan VPS +Rp 40.000/bulan untuk maintenance</li>
+                <li><strong>Bisa di start via Website</strong> - Kontrol EA langsung dari website (soon)</li>
+                <li><strong>Dapat Group Diskusi</strong> - Akses ke komunitas private trader</li>
+                <li><strong>Dapat Customer Service Aktif</strong> - Support setiap hari, siap membantu 24/7</li>
+                <li><strong>Auto Risk Management</strong> - Sistem MM otomatis berdasarkan balance</li>
+                <li><strong>Multi Timeframe Analysis</strong> - Analisis pintar dari M1 ke H1</li>
+                <li><strong>News Filter</strong> - Auto stop saat high impact news</li>
+                <li><strong>Performance Report</strong> - Laporan harian/mingguan/bulanan</li>
+                <li><strong>Custom Strategy</strong> - Bisa request setting khusus</li>
+                <li><strong>Free Update 1 Tahun</strong> - Update gratis selama 12 bulan</li>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p>Setelah membaca fitur, Anda akan diarahkan ke WhatsApp/Telegram untuk konsultasi lebih lanjut.</p>
+                <button class="btn btn-new-ea" style="margin-top: 1rem; padding: 1rem 2rem;" onclick="redirectToContact()">
+                    <i class="fab fa-whatsapp"></i> LANJUT KE WHATSAPP
+                </button>
+                <button class="btn" style="margin-top: 1rem; padding: 1rem 2rem; background-color: #0088cc;" onclick="redirectToTelegram()">
+                    <i class="fab fa-telegram"></i> LANJUT KE TELEGRAM
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for IB Registration Confirmation -->
+    <div id="ibModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('ibModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center;">KONFIRMASI REGISTRASI IB</h3>
+            
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div style="background-color: #e8f4fd; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;"><i class="fas fa-check-circle"></i> SEBELUMNYA JADI PARTNER IB KAMI UNTUK MENDAPATKAN EA GRATISNYA!!</h4>
+                    <p>Pastikan Anda sudah mendaftar sebagai IB melalui link berikut:</p>
+                    <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
+                        <i class="fas fa-external-link-alt"></i> DAFTAR IB DI SINI (KLIK)
+                    </a>
+                </div>
+                
+                <button class="btn btn-success" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-bottom: 1rem;" onclick="showAccountForm()">
+                    <i class="fas fa-check"></i> SAYA SUDAH DAFTAR DAN JOIN IB
+                </button>
+                
+                <p style="color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Setelah mendaftar IB, silakan lanjutkan dengan mengisi form di bawah.
+                </p>
+            </div>
+            
+            <div id="accountForm" style="display: none;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem; text-align: center;">DATA AKUN BROKER (UNTUK LOCK UID)</h4>
+                <form id="ib-account-form">
+                    <div class="form-group">
+                        <label for="account-number">Nomor Akun Broker *</label>
+                        <input type="text" id="account-number" required placeholder="Contoh: 12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-name">Nama Akun di Broker *</label>
+                        <input type="text" id="account-name" required placeholder="Contoh: John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-note">Catatan Tambahan (Opsional)</label>
+                        <textarea id="account-note" rows="2" placeholder="Informasi tambahan tentang akun..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fab fa-telegram"></i> KIRIM DATA KE TELEGRAM BOT
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <h3>Trade With Expert Advisor</h3>
+            <p>Mengembangkan sistem trading otomatis dengan performa teruji dan manajemen risiko ketat.</p>
+            
+            <div class="footer-links">
+                <a href="#ea-portfolio">EA Portfolio</a>
+                <a href="#vps-section">VPS Trading</a>
+                <a href="#new-ea">New EA v3.02</a>
+                <a href="#contact">Kontak</a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 trading_ea_specialist. Semua EA dikembangkan untuk edukasi trading.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Telegram Bot Token
+        const TELEGRAM_BOT_TOKEN = '8216144968:AAE1rgNAUy8QZAeZAaAoUEbsK3mv1K_2Mdo';
+        const TELEGRAM_CHAT_ID = '8482186386';
+        const PAYMENT_BOT_TOKEN = '8587700885:AAHOD1KIiP1B_pPz2CGnJBT-k79Zt37OOV0';
+        const PAYMENT_CHAT_ID = '8482186386';
+        
+        // Anti-spam variables
+        let lastSubmissionTime = 0;
+        let lastPurchaseTime = 0;
+        const SUBMISSION_COOLDOWN = 60;
+        const PURCHASE_COOLDOWN = 600;
+        let submissionTimer = null;
+        let purchaseTimer = null;
+        
+        // Current selected VPS
+        let selectedVps = null;
+        let selectedVpsPrice = 0;
+        let selectedPaymentMethod = null;
+        
+        // Current EA data for IB registration
+        let currentEAData = null;
+        let currentEAForm = null;
+        
+        // Toggle EA details and code display
+        function toggleEADetails(eaName) {
+            const codeElement = document.getElementById(`${eaName}-code`);
+            const button = event.target;
+            
+            if (codeElement.style.display === 'block') {
+                codeElement.style.display = 'none';
+                button.textContent = 'Lihat Code & Detail';
+            } else {
+                codeElement.style.display = 'block';
+                button.textContent = 'Sembunyikan Code';
+            }
+        }
+        
+        // Show interest form for specific EA
+        function showInterestForm(eaName) {
+            // Hide all forms first
+            const forms = document.querySelectorAll('.interest-form');
+            forms.forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Show the specific form based on EA name
+            let formId = '';
+            if (eaName.includes('Low-MedRisk')) formId = 'Low-MedRisk-form';
+            else if (eaName.includes('GoldenRisk')) formId = 'goldenrisk-form';
+            else if (eaName.includes('Profitable')) formId = 'profitable-form';
+            
+            const formElement = document.getElementById(formId);
+            if (formElement) {
+                formElement.style.display = 'block';
+                formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // VPS selection
+        function selectVPS(vpsName, price) {
+            selectedVps = vpsName;
+            selectedVpsPrice = price;
+            selectedPaymentMethod = null;
+            
+            // Update payment section
+            document.getElementById('selectedVpsPackage').textContent = vpsName;
+            document.getElementById('vpsPrice').textContent = `Rp ${price.toLocaleString()}`;
+            
+            // Reset payment method selection
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.classList.remove('selected');
+            });
+            
+            // Reset form
+            document.getElementById('setupAddon').checked = true;
+            
+            // Calculate initial total
+            calculateTotal();
+            
+            // Show payment section
+            document.getElementById('paymentSection').style.display = 'block';
+            document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Check if user can purchase (anti-spam)
+            checkPurchaseCooldown();
+        }
+        
+        // Calculate total amount
+        function calculateTotal() {
+            let total = selectedVpsPrice;
+            const setupAddon = document.getElementById('setupAddon');
+            
+            if (setupAddon.checked) {
+                total += 12350;
+            }
+            
+            document.getElementById('totalAmount').innerHTML = `Total: <strong>Rp ${total.toLocaleString()}</strong>`;
+        }
+        
+        // Select payment method
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(methodElement => {
+                methodElement.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+        
+        // Show custom VPS modal
+        function showCustomVPSModal() {
+            document.getElementById('customVpsModal').style.display = 'flex';
+        }
+        
+        // Show EA v3.02 feature modal
+        function showFeatureModal() {
+            document.getElementById('featureModal').style.display = 'flex';
+            
+            // Start countdown
+            let countdown = 60;
+            const countdownElement = document.getElementById('featureCountdown');
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = `Baca selama ${countdown} detik`;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = "Siap untuk konsultasi!";
+                }
+            }, 1000);
+            
+            // Auto redirect after 60 seconds
+            setTimeout(() => {
+                if (document.getElementById('featureModal').style.display === 'flex') {
+                    redirectToContact();
+                }
+            }, 60000);
+        }
+        
+        // Show IB registration modal
+        function showIBModal(eaData, formElement) {
+            currentEAData = eaData;
+            currentEAForm = formElement;
+            document.getElementById('ibModal').style.display = 'flex';
+            document.getElementById('accountForm').style.display = 'none';
+        }
+        
+        // Show account form in IB modal
+        function showAccountForm() {
+            document.getElementById('accountForm').style.display = 'block';
+        }
+        
+        // Redirect to WhatsApp
+        function redirectToContact() {
+            window.open('https://wa.me/62895339463868?text=Halo,%20saya%20tertarik%20dengan%20EA%20v3.02', '_blank');
+            closeModal('featureModal');
+        }
+        
+        // Redirect to Telegram
+        function redirectToTelegram() {
+            window.open('https://t.me/trading_ea_specialist', '_blank');
+            closeModal('featureModal');
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Check submission cooldown
+        function checkSubmissionCooldown() {
+            const now = Math.floor(Date.now() / 1000);
+            const timeSinceLastSubmission = now - lastSubmissionTime;
+            
+            if (timeSinceLastSubmission < SUBMISSION_COOLDOWN) {
+                const timeLeft = SUBMISSION_COOLDOWN - timeSinceLastSubmission;
+                document.getElementById('spamWarning').style.display = 'block';
+                document.getElementById('spamTimer').textContent = timeLeft;
+                
+                // Disable all submit buttons
+                document.querySelectorAll('.submit-btn').forEach(btn => {
+                    btn.disabled = true;
+                });
+                
+                // Start timer
+                if (submissionTimer) clearInterval(submissionTimer);
+                
+                submissionTimer = setInterval(() => {
+                    const currentTime = Math.floor(Date.now() / 1000);
+                    const currentTimeLeft = SUBMISSION_COOLDOWN - (currentTime - lastSubmissionTime);
+                    
+                    if (currentTimeLeft <= 0) {
+                        clearInterval(submissionTimer);
+                        document.getElementById('spamWarning').style.display = 'none';
+                        document.querySelectorAll('.submit-btn').forEach(btn => {
+                            btn.disabled = false;
+                        });
+                    } else {
+                        document.getElementById('spamTimer').textContent = currentTimeLeft;
+                    }
+                }, 1000);
+                
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Check purchase cooldown
+        function checkPurchaseCooldown() {
+            const now = Math.floor(Date.now() / 1000);
+            const timeSinceLastPurchase = now - lastPurchaseTime;
+            
+            if (timeSinceLastPurchase < PURCHASE_COOLDOWN) {
+                const timeLeft = PURCHASE_COOLDOWN - timeSinceLastPurchase;
+                document.getElementById('paymentSpamWarning').style.display = 'block';
+                document.getElementById('paymentSpamTimer').textContent = timeLeft;
+                document.getElementById('vps-submit-btn').disabled = true;
+                
+                // Update button text
+                const btnText = document.getElementById('vps-btn-text');
+                const btnTimer = document.getElementById('vps-btn-timer');
+                const timerSpan = btnTimer.querySelector('.timer');
+                
+                btnText.style.display = 'none';
+                btnTimer.style.display = 'inline';
+                timerSpan.textContent = timeLeft;
+                
+                // Start timer
+                if (purchaseTimer) clearInterval(purchaseTimer);
+                
+                purchaseTimer = setInterval(() => {
+                    const currentTime = Math.floor(Date.now() / 1000);
+                    const currentTimeLeft = PURCHASE_COOLDOWN - (currentTime - lastPurchaseTime);
+                    
+                    if (currentTimeLeft <= 0) {
+                        clearInterval(purchaseTimer);
+                        document.getElementById('paymentSpamWarning').style.display = 'none';
+                        document.getElementById('vps-submit-btn').disabled = false;
+                        
+                        btnText.style.display = 'inline';
+                        btnTimer.style.display = 'none';
+                    } else {
+                        document.getElementById('paymentSpamTimer').textContent = currentTimeLeft;
+                        timerSpan.textContent = currentTimeLeft;
+                    }
+                }, 1000);
+                
+                return false;
+            }
+            
+            document.getElementById('paymentSpamWarning').style.display = 'none';
+            document.getElementById('vps-submit-btn').disabled = false;
+            return true;
+        }
+        
+        // Fungsi untuk mengirim pesan ke Telegram Bot
+        async function sendToTelegramBot(botToken, chatId, message) {
+            const apiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.ok) {
+                    console.log('✅ Pesan berhasil dikirim ke Telegram Bot:', result);
+                    return true;
+                } else {
+                    console.error('❌ Gagal mengirim ke Telegram:', result.description);
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Error jaringan atau lainnya:', error);
+                return false;
+            }
+        }
+        
+        // Form submission handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle EA interest form submissions
+            const eaForms = [
+                { 
+                    id: 'Low-MedRisk-interest-form', 
+                    name: 'Low-MedRisk EA', 
+                    btnId: 'Low-MedRisk-submit-btn', 
+                    btnTextId: 'Low-MedRisk-btn-text', 
+                    btnTimerId: 'Low-MedRisk-btn-timer',
+                    nameId: 'Low-MedRisk-name',
+                    waId: 'Low-MedRisk-wa',
+                    emailId: 'Low-MedRisk-email',
+                    modalId: 'Low-MedRisk-modal',
+                    noteId: 'Low-MedRisk-note'
+                },
+                { 
+                    id: 'goldenrisk-interest-form', 
+                    name: 'GoldenRisk EA', 
+                    btnId: 'goldenrisk-submit-btn', 
+                    btnTextId: 'goldenrisk-btn-text', 
+                    btnTimerId: 'goldenrisk-btn-timer',
+                    nameId: 'goldenrisk-name',
+                    waId: 'goldenrisk-wa',
+                    emailId: 'goldenrisk-email',
+                    modalId: 'goldenrisk-modal',
+                    noteId: 'goldenrisk-note'
+                },
+                { 
+                    id: 'profitable-interest-form', 
+                    name: 'Profitable Beta EA', 
+                    btnId: 'profitable-submit-btn', 
+                    btnTextId: 'profitable-btn-text', 
+                    btnTimerId: 'profitable-btn-timer',
+                    nameId: 'profitable-name',
+                    waId: 'profitable-wa',
+                    emailId: 'profitable-email',
+                    modalId: 'profitable-modal',
+                    noteId: 'profitable-note'
+                }
+            ];
+            
+            eaForms.forEach(formConfig => {
+                const form = document.getElementById(formConfig.id);
+                if (form) {
+                    form.addEventListener('submit', async function(e) {
+                        e.preventDefault();
+                        
+                        // Check cooldown
+                        if (!checkSubmissionCooldown()) {
+                            return;
+                        }
+                        
+                        // Get form data
+                        const data = {
+                            eaName: formConfig.name,
+                            name: document.getElementById(formConfig.nameId).value,
+                            whatsapp: document.getElementById(formConfig.waId).value,
+                            email: document.getElementById(formConfig.emailId).value,
+                            modal: document.getElementById(formConfig.modalId).value,
+                            note: document.getElementById(formConfig.noteId).value || '-'
+                        };
+                        
+                        // Show IB modal instead of sending directly
+                        showIBModal(data, this);
+                    });
+                }
+            });
+            
+            // Handle IB account form submission
+            const ibAccountForm = document.getElementById('ib-account-form');
+            if (ibAccountForm) {
+                ibAccountForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    if (!currentEAData) {
+                        alert('Error: Data EA tidak ditemukan. Silakan coba lagi.');
+                        return;
+                    }
+                    
+                    // Get account data
+                    const accountData = {
+                        accountNumber: document.getElementById('account-number').value,
+                        accountName: document.getElementById('account-name').value,
+                        accountNote: document.getElementById('account-note').value || '-'
+                    };
+                    
+                    // Update last submission time
+                    lastSubmissionTime = Math.floor(Date.now() / 1000);
+                    
+                    // Disable button
+                    const submitBtn = this.querySelector('.submit-btn');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENGIRIM...';
+                    
+                    // Prepare message for Telegram
+                    const telegramMessage = `
+🟢 *MINAT EA BARU - SUDAH REGISTER IB* 🟢
+
+📛 *Nama:* ${currentEAData.name}
+📱 *WhatsApp:* ${currentEAData.whatsapp}
+📧 *Email:* ${currentEAData.email}
+💰 *Modal:* ${currentEAData.modal}
+🤖 *EA yang diminati:* ${currentEAData.eaName}
+📝 *Catatan:* ${currentEAData.note}
+
+🏦 *DATA AKUN BROKER:*
+🔢 *Nomor Akun:* ${accountData.accountNumber}
+👤 *Nama Akun:* ${accountData.accountName}
+📋 *Catatan Akun:* ${accountData.accountNote}
+
+⏰ *Waktu:* ${new Date().toLocaleString('id-ID')}
+                    `;
+                    
+                    // Send to Telegram bot
+                    const success = await sendToTelegramBot(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, telegramMessage);
+                    
+                    if (success) {
+                        alert('✅ Terima kasih! Data Anda telah dikirim ke Telegram bot. EA akan dikirim ke WhatsApp/Telegram Anda dalam 1x24 jam setelah verifikasi IB.');
+                        
+                        // Reset forms
+                        if (currentEAForm) {
+                            currentEAForm.reset();
+                            currentEAForm.parentElement.style.display = 'none';
+                        }
+                        
+                        this.reset();
+                        closeModal('ibModal');
+                        
+                        // Reset current data
+                        currentEAData = null;
+                        currentEAForm = null;
+                    } else {
+                        alert('⚠️ Gagal mengirim ke Telegram. Silakan coba lagi atau hubungi langsung via WhatsApp/Telegram.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fab fa-telegram"></i> KIRIM DATA KE TELEGRAM BOT';
+                    }
+                });
+            }
+            
+            // Handle VPS payment form
+            const vpsPaymentForm = document.getElementById('vps-payment-form');
+            if (vpsPaymentForm) {
+                vpsPaymentForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Check if VPS selected
+                    if (!selectedVps) {
+                        alert('Silakan pilih paket VPS terlebih dahulu!');
+                        return;
+                    }
+                    
+                    // Check if payment method selected
+                    if (!selectedPaymentMethod) {
+                        alert('Silakan pilih metode pembayaran!');
+                        return;
+                    }
+                    
+                    // Check purchase cooldown
+                    if (!checkPurchaseCooldown()) {
+                        return;
+                    }
+                    
+                    // Get form data
+                    const data = {
+                        name: document.getElementById('vps-name').value,
+                        whatsapp: document.getElementById('vps-wa').value,
+                        email: document.getElementById('vps-email').value,
+                        note: document.getElementById('vps-note').value || '-'
+                    };
+                    
+                    // Calculate total
+                    const setupAddon = document.getElementById('setupAddon').checked;
+                    let total = selectedVpsPrice;
+                    if (setupAddon) total += 12350;
+                    
+                    // Update last purchase time
+                    lastPurchaseTime = Math.floor(Date.now() / 1000);
+                    
+                    // Disable button and show timer
+                    const submitBtn = document.getElementById('vps-submit-btn');
+                    const btnText = document.getElementById('vps-btn-text');
+                    const btnTimer = document.getElementById('vps-btn-timer');
+                    const timerSpan = btnTimer.querySelector('.timer');
+                    
+                    submitBtn.disabled = true;
+                    btnText.style.display = 'none';
+                    btnTimer.style.display = 'inline';
+                    
+                    let timeLeft = PURCHASE_COOLDOWN;
+                    const timerInterval = setInterval(() => {
+                        timeLeft--;
+                        timerSpan.textContent = timeLeft;
+                        
+                        if (timeLeft <= 0) {
+                            clearInterval(timerInterval);
+                            submitBtn.disabled = false;
+                            btnText.style.display = 'inline';
+                            btnTimer.style.display = 'none';
+                        }
+                    }, 1000);
+                    
+                    // Prepare message for Payment Telegram bot
+                    const paymentMessage = `
+💰 *PEMBAYARAN VPS* 💰
+
+📛 *Nama:* ${data.name}
+📱 *WhatsApp:* ${data.whatsapp}
+📧 *Email:* ${data.email}
+🖥️ *Paket VPS:* ${selectedVps}
+💵 *Harga VPS:* Rp ${selectedVpsPrice.toLocaleString()}
+🔧 *Setup MT5:* ${setupAddon ? 'Ya (+Rp 12.350)' : 'Tidak'}
+💰 *Total Semua:* Rp ${total.toLocaleString()}
+💳 *Metode Bayar:* ${selectedPaymentMethod.toUpperCase()}
+📝 *Catatan:* ${data.note}
+
+⏰ *Waktu:* ${new Date().toLocaleString('id-ID')}
+                    `;
+                    
+                    // Send to Payment Telegram bot
+                    const success = await sendToTelegramBot(PAYMENT_BOT_TOKEN, PAYMENT_CHAT_ID, paymentMessage);
+                    
+                    if (success) {
+                        alert(`✅ Pembayaran VPS berhasil dikirim ke bot!\n\nSilakan lanjutkan pembayaran via ${selectedPaymentMethod.toUpperCase()} sebesar Rp ${total.toLocaleString()}.\n\nInstruksi pembayaran akan dikirim via WhatsApp/Telegram.`);
+                        
+                        // Reset form
+                        this.reset();
+                        document.getElementById('paymentSection').style.display = 'none';
+                        selectedVps = null;
+                        selectedPaymentMethod = null;
+                        
+                        // Reset UI
+                        document.querySelectorAll('.payment-method').forEach(method => {
+                            method.classList.remove('selected');
+                        });
+                    } else {
+                        alert('⚠️ Gagal mengirim ke Telegram bot. Silakan coba lagi atau hubungi langsung via WhatsApp/Telegram.');
+                        submitBtn.disabled = false;
+                        btnText.style.display = 'inline';
+                        btnTimer.style.display = 'none';
+                        clearInterval(timerInterval);
+                    }
+                });
+            }
+            
+            // Handle custom VPS form
+            const customVpsForm = document.getElementById('custom-vps-form');
+            if (customVpsForm) {
+                customVpsForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const data = {};
+                    for (const [key, value] of formData.entries()) {
+                        data[key] = value;
+                    }
+                    
+                    // Simulate form submission
+                    alert('✅ Terima kasih! Request custom VPS Anda telah dikirim. Kami akan menghubungi Anda melalui WhatsApp/Telegram dalam 1x24 jam dengan penawaran spesifikasi dan harga.');
+                    
+                    // Reset form and close modal
+                    this.reset();
+                    closeModal('customVpsModal');
+                });
+            }
+            
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            };
+            
+            // Initialize cooldown check on page load
+            checkSubmissionCooldown();
+            checkPurchaseCooldown();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
