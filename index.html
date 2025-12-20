@@ -108,14 +108,6 @@
             background-color: #8e44ad;
         }
         
-        .btn-ib {
-            background-color: #e67e22;
-        }
-        
-        .btn-ib:hover {
-            background-color: #d35400;
-        }
-        
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -592,29 +584,6 @@
             display: none;
         }
         
-        .ib-info-box {
-            background-color: #e8f4fd;
-            border-left: 4px solid var(--secondary);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-        }
-        
-        .ib-info-box h4 {
-            color: var(--secondary);
-            margin-bottom: 0.5rem;
-        }
-        
-        .ib-info-box p {
-            margin-bottom: 1rem;
-        }
-        
-        .two-column-form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        
         @media (max-width: 768px) {
             .ea-grid {
                 grid-template-columns: 1fr;
@@ -641,10 +610,6 @@
             
             .payment-methods {
                 flex-direction: column;
-            }
-            
-            .two-column-form {
-                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -731,31 +696,24 @@
                         
                         <div class="interest-form" id="Low-MedRisk-form">
                             <h4 class="form-title">Form Minat Low-MedRisk EA</h4>
-                            <div class="ib-info-box">
-                                <h4><i class="fas fa-info-circle"></i> INFORMASI PENTING!</h4>
-                                <p>Untuk mendapatkan EA ini <strong>GRATIS</strong>, Anda harus menjadi partner IB kami terlebih dahulu.</p>
-                                <p>Dengan menjadi IB, Anda akan mendapatkan komisi dari setiap trade yang dilakukan di akun Anda.</p>
-                                <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
-                                    <i class="fas fa-user-plus"></i> DAFTAR SEBAGAI IB DI SINI
-                                </a>
-                            </div>
                             <form id="Low-MedRisk-interest-form">
                                 <div class="form-group">
                                     <label for="Low-MedRisk-name">Nama Lengkap *</label>
                                     <input type="text" id="Low-MedRisk-name" required>
                                 </div>
-                                
-                                <div class="two-column-form">
-                                    <div class="form-group">
-                                        <label for="Low-MedRisk-wa">Nomor WhatsApp *</label>
-                                        <input type="tel" id="Low-MedRisk-wa" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="Low-MedRisk-email">Email *</label>
-                                        <input type="email" id="Low-MedRisk-email" required>
-                                    </div>
+                                <div class="form-group">
+                                    <label for="Low-MedRisk-wa">Nomor WhatsApp *</label>
+                                    <input type="tel" id="Low-MedRisk-wa" required>
                                 </div>
-                                
+                                <div class="form-group">
+                                    <label for="Low-MedRisk-email">Email *</label>
+                                    <input type="email" id="Low-MedRisk-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Low-MedRisk-mt5">Nomor Akun MT5 *</label>
+                                    <input type="text" id="Low-MedRisk-mt5" required>
+                                    <small style="color: #666;">Wajib untuk lock UID EA</small>
+                                </div>
                                 <div class="form-group">
                                     <label for="Low-MedRisk-modal">Modal yang disiapkan ($) *</label>
                                     <select id="Low-MedRisk-modal" required>
@@ -766,14 +724,12 @@
                                         <option value="5000+">$5,000+</option>
                                     </select>
                                 </div>
-                                
                                 <div class="form-group">
                                     <label for="Low-MedRisk-note">Catatan Tambahan</label>
                                     <textarea id="Low-MedRisk-note" rows="3" placeholder="Pertanyaan atau permintaan khusus..."></textarea>
                                 </div>
-                                
                                 <button type="submit" class="submit-btn" id="Low-MedRisk-submit-btn">
-                                    <span id="Low-MedRisk-btn-text">KIRIM MINAT KE TELEGRAM BOT</span>
+                                    <span id="Low-MedRisk-btn-text">KIRIM KE TELEGRAM BOT</span>
                                     <span id="Low-MedRisk-btn-timer" style="display: none;">Tunggu <span class="timer">60</span>s</span>
                                 </button>
                             </form>
@@ -836,31 +792,24 @@
                         
                         <div class="interest-form" id="goldenrisk-form">
                             <h4 class="form-title">Form Minat GoldenRisk EA</h4>
-                            <div class="ib-info-box">
-                                <h4><i class="fas fa-info-circle"></i> INFORMASI PENTING!</h4>
-                                <p>Untuk mendapatkan EA ini <strong>GRATIS</strong>, Anda harus menjadi partner IB kami terlebih dahulu.</p>
-                                <p>Dengan menjadi IB, Anda akan mendapatkan komisi dari setiap trade yang dilakukan di akun Anda.</p>
-                                <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
-                                    <i class="fas fa-user-plus"></i> DAFTAR SEBAGAI IB DI SINI
-                                </a>
-                            </div>
                             <form id="goldenrisk-interest-form">
                                 <div class="form-group">
                                     <label for="goldenrisk-name">Nama Lengkap *</label>
                                     <input type="text" id="goldenrisk-name" required>
                                 </div>
-                                
-                                <div class="two-column-form">
-                                    <div class="form-group">
-                                        <label for="goldenrisk-wa">Nomor WhatsApp *</label>
-                                        <input type="tel" id="goldenrisk-wa" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="goldenrisk-email">Email *</label>
-                                        <input type="email" id="goldenrisk-email" required>
-                                    </div>
+                                <div class="form-group">
+                                    <label for="goldenrisk-wa">Nomor WhatsApp *</label>
+                                    <input type="tel" id="goldenrisk-wa" required>
                                 </div>
-                                
+                                <div class="form-group">
+                                    <label for="goldenrisk-email">Email *</label>
+                                    <input type="email" id="goldenrisk-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="goldenrisk-mt5">Nomor Akun MT5 *</label>
+                                    <input type="text" id="goldenrisk-mt5" required>
+                                    <small style="color: #666;">Wajib untuk lock UID EA</small>
+                                </div>
                                 <div class="form-group">
                                     <label for="goldenrisk-modal">Modal yang disiapkan ($) *</label>
                                     <select id="goldenrisk-modal" required>
@@ -871,14 +820,12 @@
                                         <option value="10000+">$10,000+</option>
                                     </select>
                                 </div>
-                                
                                 <div class="form-group">
                                     <label for="goldenrisk-note">Catatan Tambahan</label>
                                     <textarea id="goldenrisk-note" rows="3" placeholder="Pertanyaan atau permintaan khusus..."></textarea>
                                 </div>
-                                
                                 <button type="submit" class="submit-btn" id="goldenrisk-submit-btn">
-                                    <span id="goldenrisk-btn-text">KIRIM MINAT KE TELEGRAM BOT</span>
+                                    <span id="goldenrisk-btn-text">KIRIM KE TELEGRAM BOT</span>
                                     <span id="goldenrisk-btn-timer" style="display: none;">Tunggu <span class="timer">60</span>s</span>
                                 </button>
                             </form>
@@ -941,31 +888,24 @@
                         
                         <div class="interest-form" id="profitable-form">
                             <h4 class="form-title">Form Minat Profitable Beta EA</h4>
-                            <div class="ib-info-box">
-                                <h4><i class="fas fa-info-circle"></i> INFORMASI PENTING!</h4>
-                                <p>Untuk mendapatkan EA ini <strong>GRATIS</strong>, Anda harus menjadi partner IB kami terlebih dahulu.</p>
-                                <p>Dengan menjadi IB, Anda akan mendapatkan komisi dari setiap trade yang dilakukan di akun Anda.</p>
-                                <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
-                                    <i class="fas fa-user-plus"></i> DAFTAR SEBAGAI IB DI SINI
-                                </a>
-                            </div>
                             <form id="profitable-interest-form">
                                 <div class="form-group">
                                     <label for="profitable-name">Nama Lengkap *</label>
                                     <input type="text" id="profitable-name" required>
                                 </div>
-                                
-                                <div class="two-column-form">
-                                    <div class="form-group">
-                                        <label for="profitable-wa">Nomor WhatsApp *</label>
-                                        <input type="tel" id="profitable-wa" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="profitable-email">Email *</label>
-                                        <input type="email" id="profitable-email" required>
-                                    </div>
+                                <div class="form-group">
+                                    <label for="profitable-wa">Nomor WhatsApp *</label>
+                                    <input type="tel" id="profitable-wa" required>
                                 </div>
-                                
+                                <div class="form-group">
+                                    <label for="profitable-email">Email *</label>
+                                    <input type="email" id="profitable-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profitable-mt5">Nomor Akun MT5 *</label>
+                                    <input type="text" id="profitable-mt5" required>
+                                    <small style="color: #666;">Wajib untuk lock UID EA</small>
+                                </div>
                                 <div class="form-group">
                                     <label for="profitable-modal">Modal yang disiapkan ($) *</label>
                                     <select id="profitable-modal" required>
@@ -976,14 +916,12 @@
                                         <option value="10000+">$10,000+</option>
                                     </select>
                                 </div>
-                                
                                 <div class="form-group">
                                     <label for="profitable-note">Catatan Tambahan</label>
                                     <textarea id="profitable-note" rows="3" placeholder="Pertanyaan atau permintaan khusus..."></textarea>
                                 </div>
-                                
                                 <button type="submit" class="submit-btn" id="profitable-submit-btn">
-                                    <span id="profitable-btn-text">KIRIM MINAT KE TELEGRAM BOT</span>
+                                    <span id="profitable-btn-text">KIRIM KE TELEGRAM BOT</span>
                                     <span id="profitable-btn-timer" style="display: none;">Tunggu <span class="timer">60</span>s</span>
                                 </button>
                             </form>
@@ -1264,56 +1202,9 @@
         </div>
     </div>
     
-    <!-- Modal for IB Registration Confirmation -->
-    <div id="ibModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('ibModal')">&times;</span>
-            <h3 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center;">KONFIRMASI REGISTRASI IB</h3>
-            
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <div style="background-color: #e8f4fd; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
-                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;"><i class="fas fa-check-circle"></i> SEBELUMNYA JADI PARTNER IB KAMI UNTUK MENDAPATKAN EA GRATISNYA!!</h4>
-                    <p>Pastikan Anda sudah mendaftar sebagai IB melalui link berikut:</p>
-                    <a href="https://headway.partners/user/signup?hwp=920814" target="_blank" class="btn btn-ib" style="width: 100%; margin-top: 0.5rem;">
-                        <i class="fas fa-external-link-alt"></i> DAFTAR IB DI SINI (KLIK)
-                    </a>
-                </div>
-                
-                <button class="btn btn-success" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-bottom: 1rem;" onclick="showAccountForm()">
-                    <i class="fas fa-check"></i> SAYA SUDAH DAFTAR DAN JOIN IB
-                </button>
-                
-                <p style="color: #666; font-size: 0.9rem;">
-                    <i class="fas fa-info-circle"></i> Setelah mendaftar IB, silakan lanjutkan dengan mengisi form di bawah.
-                </p>
-            </div>
-            
-            <div id="accountForm" style="display: none;">
-                <h4 style="color: var(--primary); margin-bottom: 1rem; text-align: center;">DATA AKUN BROKER (UNTUK LOCK UID)</h4>
-                <form id="ib-account-form">
-                    <div class="form-group">
-                        <label for="account-number">Nomor Akun Broker *</label>
-                        <input type="text" id="account-number" required placeholder="Contoh: 12345678">
-                    </div>
-                    <div class="form-group">
-                        <label for="account-name">Nama Akun di Broker *</label>
-                        <input type="text" id="account-name" required placeholder="Contoh: John Doe">
-                    </div>
-                    <div class="form-group">
-                        <label for="account-note">Catatan Tambahan (Opsional)</label>
-                        <textarea id="account-note" rows="2" placeholder="Informasi tambahan tentang akun..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">
-                        <i class="fab fa-telegram"></i> KIRIM DATA KE TELEGRAM BOT
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-    
     <footer>
         <div class="footer-content">
-            <h3>Trade With Expert Advisor</h3>
+            <h3>Expert Advisor Portfolio</h3>
             <p>Mengembangkan sistem trading otomatis dengan performa teruji dan manajemen risiko ketat.</p>
             
             <div class="footer-links">
@@ -1330,7 +1221,7 @@
     </footer>
     
     <script>
-        // Telegram Bot Token
+        // Telegram Bot Token (GANTI DENGAN TOKEN ASLI ANDA)
         const TELEGRAM_BOT_TOKEN = '8216144968:AAE1rgNAUy8QZAeZAaAoUEbsK3mv1K_2Mdo';
         const TELEGRAM_CHAT_ID = '8482186386';
         const PAYMENT_BOT_TOKEN = '8587700885:AAHOD1KIiP1B_pPz2CGnJBT-k79Zt37OOV0';
@@ -1339,8 +1230,8 @@
         // Anti-spam variables
         let lastSubmissionTime = 0;
         let lastPurchaseTime = 0;
-        const SUBMISSION_COOLDOWN = 60;
-        const PURCHASE_COOLDOWN = 600;
+        const SUBMISSION_COOLDOWN = 60; // 60 detik untuk form EA
+        const PURCHASE_COOLDOWN = 600; // 600 detik (10 menit) untuk pembelian VPS
         let submissionTimer = null;
         let purchaseTimer = null;
         
@@ -1348,10 +1239,6 @@
         let selectedVps = null;
         let selectedVpsPrice = 0;
         let selectedPaymentMethod = null;
-        
-        // Current EA data for IB registration
-        let currentEAData = null;
-        let currentEAForm = null;
         
         // Toggle EA details and code display
         function toggleEADetails(eaName) {
@@ -1470,19 +1357,6 @@
             }, 60000);
         }
         
-        // Show IB registration modal
-        function showIBModal(eaData, formElement) {
-            currentEAData = eaData;
-            currentEAForm = formElement;
-            document.getElementById('ibModal').style.display = 'flex';
-            document.getElementById('accountForm').style.display = 'none';
-        }
-        
-        // Show account form in IB modal
-        function showAccountForm() {
-            document.getElementById('accountForm').style.display = 'block';
-        }
-        
         // Redirect to WhatsApp
         function redirectToContact() {
             window.open('https://wa.me/62895339463868?text=Halo,%20saya%20tertarik%20dengan%20EA%20v3.02', '_blank');
@@ -1587,78 +1461,47 @@
             return true;
         }
         
-        // Fungsi untuk mengirim pesan ke Telegram Bot
-        async function sendToTelegramBot(botToken, chatId, message) {
-            const apiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
-            
-            try {
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        chat_id: chatId,
-                        text: message,
-                        parse_mode: 'HTML'
-                    })
-                });
-                
-                const result = await response.json();
-                
-                if (result.ok) {
-                    console.log('✅ Pesan berhasil dikirim ke Telegram Bot:', result);
-                    return true;
-                } else {
-                    console.error('❌ Gagal mengirim ke Telegram:', result.description);
-                    return false;
-                }
-            } catch (error) {
-                console.error('❌ Error jaringan atau lainnya:', error);
-                return false;
-            }
+// Fungsi PERBAIKAN untuk mengirim pesan ke Telegram Bot
+async function sendToTelegramBot(botToken, chatId, message) {
+    // Format URL API Telegram
+    const apiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+    
+    try {
+        // Lakukan panggilan API yang sebenarnya
+        const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: message,
+                parse_mode: 'HTML' // Anda bisa ganti dengan 'Markdown' jika lebih suka
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.ok) {
+            console.log('✅ Pesan berhasil dikirim ke Telegram Bot:', result);
+            return true;
+        } else {
+            console.error('❌ Gagal mengirim ke Telegram:', result.description);
+            return false;
         }
+    } catch (error) {
+        console.error('❌ Error jaringan atau lainnya:', error);
+        return false;
+    }
+}
         
         // Form submission handling
         document.addEventListener('DOMContentLoaded', function() {
             // Handle EA interest form submissions
             const eaForms = [
-                { 
-                    id: 'Low-MedRisk-interest-form', 
-                    name: 'Low-MedRisk EA', 
-                    btnId: 'Low-MedRisk-submit-btn', 
-                    btnTextId: 'Low-MedRisk-btn-text', 
-                    btnTimerId: 'Low-MedRisk-btn-timer',
-                    nameId: 'Low-MedRisk-name',
-                    waId: 'Low-MedRisk-wa',
-                    emailId: 'Low-MedRisk-email',
-                    modalId: 'Low-MedRisk-modal',
-                    noteId: 'Low-MedRisk-note'
-                },
-                { 
-                    id: 'goldenrisk-interest-form', 
-                    name: 'GoldenRisk EA', 
-                    btnId: 'goldenrisk-submit-btn', 
-                    btnTextId: 'goldenrisk-btn-text', 
-                    btnTimerId: 'goldenrisk-btn-timer',
-                    nameId: 'goldenrisk-name',
-                    waId: 'goldenrisk-wa',
-                    emailId: 'goldenrisk-email',
-                    modalId: 'goldenrisk-modal',
-                    noteId: 'goldenrisk-note'
-                },
-                { 
-                    id: 'profitable-interest-form', 
-                    name: 'Profitable Beta EA', 
-                    btnId: 'profitable-submit-btn', 
-                    btnTextId: 'profitable-btn-text', 
-                    btnTimerId: 'profitable-btn-timer',
-                    nameId: 'profitable-name',
-                    waId: 'profitable-wa',
-                    emailId: 'profitable-email',
-                    modalId: 'profitable-modal',
-                    noteId: 'profitable-note'
-                }
+                { id: 'Low-MedRisk-interest-form', name: 'Low-MedRisk EA', btnId: 'Low-MedRisk-submit-btn', btnTextId: 'Low-MedRisk-btn-text', btnTimerId: 'Low-MedRisk-btn-timer' },
+                { id: 'goldenrisk-interest-form', name: 'GoldenRisk EA', btnId: 'goldenrisk-submit-btn', btnTextId: 'goldenrisk-btn-text', btnTimerId: 'goldenrisk-btn-timer' },
+                { id: 'profitable-interest-form', name: 'Profitable Beta EA', btnId: 'profitable-submit-btn', btnTextId: 'profitable-btn-text', btnTimerId: 'profitable-btn-timer' }
             ];
             
             eaForms.forEach(formConfig => {
@@ -1673,91 +1516,79 @@
                         }
                         
                         // Get form data
+                        const formData = new FormData(this);
                         const data = {
                             eaName: formConfig.name,
-                            name: document.getElementById(formConfig.nameId).value,
-                            whatsapp: document.getElementById(formConfig.waId).value,
-                            email: document.getElementById(formConfig.emailId).value,
-                            modal: document.getElementById(formConfig.modalId).value,
-                            note: document.getElementById(formConfig.noteId).value || '-'
+                            name: formData.get(formConfig.id.replace('-interest-form', '-name')) || document.getElementById(formConfig.id.replace('-interest-form', '-name')).value,
+                            whatsapp: formData.get(formConfig.id.replace('-interest-form', '-wa')) || document.getElementById(formConfig.id.replace('-interest-form', '-wa')).value,
+                            email: formData.get(formConfig.id.replace('-interest-form', '-email')) || document.getElementById(formConfig.id.replace('-interest-form', '-email')).value,
+                            mt5: formData.get(formConfig.id.replace('-interest-form', '-mt5')) || document.getElementById(formConfig.id.replace('-interest-form', '-mt5')).value,
+                            modal: formData.get(formConfig.id.replace('-interest-form', '-modal')) || document.getElementById(formConfig.id.replace('-interest-form', '-modal')).value,
+                            note: formData.get(formConfig.id.replace('-interest-form', '-note')) || document.getElementById(formConfig.id.replace('-interest-form', '-note')).value
                         };
                         
-                        // Show IB modal instead of sending directly
-                        showIBModal(data, this);
+                        // Update last submission time
+                        lastSubmissionTime = Math.floor(Date.now() / 1000);
+                        
+                        // Disable button and show timer
+                        const submitBtn = document.getElementById(formConfig.btnId);
+                        const btnText = document.getElementById(formConfig.btnTextId);
+                        const btnTimer = document.getElementById(formConfig.btnTimerId);
+                        const timerSpan = btnTimer.querySelector('.timer');
+                        
+                        submitBtn.disabled = true;
+                        btnText.style.display = 'none';
+                        btnTimer.style.display = 'inline';
+                        
+                        let timeLeft = SUBMISSION_COOLDOWN;
+                        const timerInterval = setInterval(() => {
+                            timeLeft--;
+                            timerSpan.textContent = timeLeft;
+                            
+                            if (timeLeft <= 0) {
+                                clearInterval(timerInterval);
+                                submitBtn.disabled = false;
+                                btnText.style.display = 'inline';
+                                btnTimer.style.display = 'none';
+                            }
+                        }, 1000);
+                        
+                        // Prepare message for Telegram
+                        const telegramMessage = `
+🟢 *MINAT EA BARU* 🟢
+
+📛 *Nama:* ${data.name}
+📱 *WhatsApp:* ${data.whatsapp}
+📧 *Email:* ${data.email}
+🔢 *MT5 Account:* ${data.mt5}
+💰 *Modal:* ${data.modal}
+🤖 *EA yang diminati:* ${data.eaName}
+📝 *Catatan:* ${data.note || '-'}
+
+⏰ *Waktu:* ${new Date().toLocaleString('id-ID')}
+                        `;
+                        
+                        // Send to Telegram bot
+                        const success = await sendToTelegramBot(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, telegramMessage);
+                        
+                        if (success) {
+                            alert('✅ Terima kasih! Minat Anda telah dikirim ke Telegram bot. Saya akan menghubungi Anda melalui WhatsApp/Telegram dalam 1x24 jam untuk pengiriman manual dan setup EA.');
+                            
+                            // Reset form
+                            this.reset();
+                            
+                            // Hide form
+                            this.parentElement.style.display = 'none';
+                        } else {
+                            alert('⚠️ Gagal mengirim ke Telegram. Silakan coba lagi atau hubungi langsung via WhatsApp/Telegram.');
+                            submitBtn.disabled = false;
+                            btnText.style.display = 'inline';
+                            btnTimer.style.display = 'none';
+                            clearInterval(timerInterval);
+                        }
                     });
                 }
             });
-            
-            // Handle IB account form submission
-            const ibAccountForm = document.getElementById('ib-account-form');
-            if (ibAccountForm) {
-                ibAccountForm.addEventListener('submit', async function(e) {
-                    e.preventDefault();
-                    
-                    if (!currentEAData) {
-                        alert('Error: Data EA tidak ditemukan. Silakan coba lagi.');
-                        return;
-                    }
-                    
-                    // Get account data
-                    const accountData = {
-                        accountNumber: document.getElementById('account-number').value,
-                        accountName: document.getElementById('account-name').value,
-                        accountNote: document.getElementById('account-note').value || '-'
-                    };
-                    
-                    // Update last submission time
-                    lastSubmissionTime = Math.floor(Date.now() / 1000);
-                    
-                    // Disable button
-                    const submitBtn = this.querySelector('.submit-btn');
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENGIRIM...';
-                    
-                    // Prepare message for Telegram
-                    const telegramMessage = `
-🟢 *MINAT EA BARU - SUDAH REGISTER IB* 🟢
-
-📛 *Nama:* ${currentEAData.name}
-📱 *WhatsApp:* ${currentEAData.whatsapp}
-📧 *Email:* ${currentEAData.email}
-💰 *Modal:* ${currentEAData.modal}
-🤖 *EA yang diminati:* ${currentEAData.eaName}
-📝 *Catatan:* ${currentEAData.note}
-
-🏦 *DATA AKUN BROKER:*
-🔢 *Nomor Akun:* ${accountData.accountNumber}
-👤 *Nama Akun:* ${accountData.accountName}
-📋 *Catatan Akun:* ${accountData.accountNote}
-
-⏰ *Waktu:* ${new Date().toLocaleString('id-ID')}
-                    `;
-                    
-                    // Send to Telegram bot
-                    const success = await sendToTelegramBot(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, telegramMessage);
-                    
-                    if (success) {
-                        alert('✅ Terima kasih! Data Anda telah dikirim ke Telegram bot. EA akan dikirim ke WhatsApp/Telegram Anda dalam 1x24 jam setelah verifikasi IB.');
-                        
-                        // Reset forms
-                        if (currentEAForm) {
-                            currentEAForm.reset();
-                            currentEAForm.parentElement.style.display = 'none';
-                        }
-                        
-                        this.reset();
-                        closeModal('ibModal');
-                        
-                        // Reset current data
-                        currentEAData = null;
-                        currentEAForm = null;
-                    } else {
-                        alert('⚠️ Gagal mengirim ke Telegram. Silakan coba lagi atau hubungi langsung via WhatsApp/Telegram.');
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<i class="fab fa-telegram"></i> KIRIM DATA KE TELEGRAM BOT';
-                    }
-                });
-            }
             
             // Handle VPS payment form
             const vpsPaymentForm = document.getElementById('vps-payment-form');
@@ -1783,6 +1614,7 @@
                     }
                     
                     // Get form data
+                    const formData = new FormData(this);
                     const data = {
                         name: document.getElementById('vps-name').value,
                         whatsapp: document.getElementById('vps-wa').value,
@@ -1836,7 +1668,7 @@
 📝 *Catatan:* ${data.note}
 
 ⏰ *Waktu:* ${new Date().toLocaleString('id-ID')}
-                    `;
+                        `;
                     
                     // Send to Payment Telegram bot
                     const success = await sendToTelegramBot(PAYMENT_BOT_TOKEN, PAYMENT_CHAT_ID, paymentMessage);
